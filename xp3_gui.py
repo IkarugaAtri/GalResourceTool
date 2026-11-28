@@ -82,7 +82,7 @@ def preview_target(source, entry, packages, cache_root=None):
 class App:
     def __init__(self, root):
         self.root = root
-        root.title('XP3 资源提取工具 · 原游戏只读')
+        root.title('GalResourceTool · Galgame 资源提取工具')
         root.geometry('1000x700')
         root.minsize(800, 560)
         self.events = queue.Queue()
@@ -102,8 +102,8 @@ class App:
         self.status = tk.StringVar(value='选择输入后自动扫描；分组仅依据文件名前缀，不识别人物。提取默认最多 5 条。')
         outer = ttk.Frame(root, padding=14)
         outer.pack(fill='both', expand=True)
-        ttk.Label(outer, text='XP3 资源查看与提取', font=('Microsoft YaHei UI', 18, 'bold')).pack(anchor='w')
-        ttk.Label(outer, text='只读原包 · 默认不覆盖 · 不运行游戏 · 不处理加密/保护变体').pack(anchor='w', pady=(3, 12))
+        ttk.Label(outer, text='GalResourceTool · 资源查看与提取', font=('Microsoft YaHei UI', 18, 'bold')).pack(anchor='w')
+        ttk.Label(outer, text='当前支持：标准 XP3 · 只读原包 · 默认不覆盖 · 不处理加密/保护变体').pack(anchor='w', pady=(3, 12))
         form = ttk.Frame(outer)
         form.pack(fill='x')
         form.columnconfigure(1, weight=1)

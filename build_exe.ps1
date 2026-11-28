@@ -11,11 +11,11 @@ Push-Location $PSScriptRoot
 try {
     & $venvPython -m unittest discover -v
     if ($LASTEXITCODE -ne 0) { throw 'Tests failed. Packaging aborted.' }
-    & $venvPython -m PyInstaller --noconfirm --clean --onefile --windowed --name XP3ResourceTool --distpath (Join-Path $PSScriptRoot 'dist') --workpath (Join-Path $PSScriptRoot 'build') --specpath $PSScriptRoot (Join-Path $PSScriptRoot 'xp3_gui.py')
+    & $venvPython -m PyInstaller --noconfirm --clean --onefile --windowed --name GalResourceTool --distpath (Join-Path $PSScriptRoot 'dist') --workpath (Join-Path $PSScriptRoot 'build') --specpath $PSScriptRoot (Join-Path $PSScriptRoot 'xp3_gui.py')
     if ($LASTEXITCODE -ne 0) { throw 'PyInstaller build failed.' }
-    $exe = Join-Path $PSScriptRoot 'dist\XP3ResourceTool.exe'
+    $exe = Join-Path $PSScriptRoot 'dist\GalResourceTool.exe'
     $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $exe).Hash.ToLowerInvariant()
-    "$hash  XP3ResourceTool.exe" | Set-Content -Encoding ascii -LiteralPath (Join-Path $PSScriptRoot 'dist\XP3ResourceTool.exe.sha256')
+    "$hash  GalResourceTool.exe" | Set-Content -Encoding ascii -LiteralPath (Join-Path $PSScriptRoot 'dist\GalResourceTool.exe.sha256')
     Write-Host "Build complete: $exe"
 } finally {
     Pop-Location

@@ -1,16 +1,20 @@
-# XP3ResourceTool
+# GalResourceTool
 
-用于查看与安全提取标准 XP3 资源包的中文桌面工具，提供 Tkinter 图形界面及命令行入口。不运行游戏，也不修改原始资源包；仅用于你有权访问、处理的资源。
+面向 Galgame 资源浏览与安全提取的中文桌面工具，提供 Tkinter 图形界面及命令行入口。不运行游戏，也不修改原始资源包；仅用于你有权访问、处理的资源。
+
+**当前版本仅支持标准、未受保护的 XP3 资源包。** 项目名称不限定引擎，未来将按具体格式逐步扩展；目前没有实现其他格式的解析器或通用插件架构，也不是全引擎万能解包工具。
+
+项目地址：https://github.com/IkarugaAtri/GalResourceTool
 
 ## 下载独立 EXE
 
-前往 [GitHub Releases](../../releases)，在对应版本的 Assets 中下载 `XP3ResourceTool.exe`。Windows 用户无需另行安装 Python。若尚无发布版本，请使用下方源码启动方式，或自行构建。
+前往 [GitHub Releases](../../releases)，在对应版本的 Assets 中下载 `GalResourceTool.exe`。Windows 用户无需另行安装 Python。若尚无发布版本，请使用下方源码启动方式，或自行构建。
 
-发布附件同时提供 `XP3ResourceTool.exe.sha256`，可在下载目录中用 PowerShell 核对：
+发布附件同时提供 `GalResourceTool.exe.sha256`，可在下载目录中用 PowerShell 核对：
 
 ```powershell
-Get-FileHash ./XP3ResourceTool.exe -Algorithm SHA256
-Get-Content ./XP3ResourceTool.exe.sha256
+Get-FileHash ./GalResourceTool.exe -Algorithm SHA256
+Get-Content ./GalResourceTool.exe.sha256
 ```
 
 请将工具放在独立工作文件夹中，而不是游戏目录中；试听缓存和默认导出目录位于工具旁边。
@@ -61,12 +65,12 @@ python ./xp3_tool.py extract --help
 pwsh ./build_exe.ps1
 ```
 
-构建产物为 `dist/XP3ResourceTool.exe`。如需手动验证和构建，可使用 Python 3.11：
+构建产物为 `dist/GalResourceTool.exe`。如需手动验证和构建，可使用 Python 3.11：
 
 ```powershell
 python -m pip install -r requirements-build.txt
 python -m unittest discover -v
-python -m PyInstaller --noconfirm --clean --onefile --windowed --name XP3ResourceTool xp3_gui.py
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name GalResourceTool xp3_gui.py
 ```
 
 ## 发布版本（仓库维护者）
