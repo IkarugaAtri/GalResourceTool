@@ -1,0 +1,47 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.packaging-env/
+.pytest_cache/
+
+# Packaging outputs: publish EXE through Releases, not Git history
+build/
+dist/
+*.spec
+*.exe
+*.dll
+
+# Never commit game resources, voice data, models, or caches
+exports/
+preview_cache/
+extracted*/
+kisaki*/
+*.xp3
+*.ogg
+*.wav
+*.mp3
+*.flac
+*.opus
+*.m4a
+*.aac
+*.wma
+*.pth
+*.pt
+*.ckpt
+*.index
+*.onnx
+*.zip
+*.7z
+*.rar
+*report*.json
+提取记录_*.json
+
+# Local configuration and OS/editor files
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

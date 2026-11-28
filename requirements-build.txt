@@ -1,0 +1,2 @@
+# Build-time dependency only. Runtime application uses the Python standard library.
+PyInstaller==6.22.3
